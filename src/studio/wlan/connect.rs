@@ -9,7 +9,7 @@ mod transfer;
 use super::*;
 use crate::settings;
 use serde_json::{Value, json};
-pub(super) use setup::Flow;
+pub(super) use setup::{Flow, W, discovery_back, progress_steps, setup_help_link, stick_row, stick_screen};
 use std::sync::mpsc;
 pub(super) use transfer::{Batch, Report, SendSession};
 use zigzag::cloud::{self, Api};
@@ -84,8 +84,14 @@ fn pairing_code(input: &str) -> Option<String> {
     .then_some(code)
 }
 
+/// Where a design's file goes on a stick: the Janome machines read
+/// `.jef` from `EMB/Embf/`.
+pub(super) fn folder_for(ext: &str) -> &'static str {
+    if ext == "jef" { "EMB/Embf/" } else { "" }
+}
+
 fn file_path(stem: &str, ext: &str, beside: Option<&str>, files: &[Value]) -> Result<String, String> {
-    let folder = if ext == "jef" { "EMB/Embf/" } else { "" };
+    let folder = folder_for(ext);
     let base = usb::machine_name(stem);
     let existing = files
         .iter()
@@ -431,7 +437,7 @@ impl Studio {
 
     pub(super) fn has_connect_stick(&self) -> bool {
         self.send_profile()
-            .is_some_and(|p| self.paired_machine(&p.id))
+            .is_some_and(|p| self.paired_machine(&p.id) || self.wlan.local.sticks_for(&p.id).next().is_some())
     }
 
     pub(super) fn connect_target(
@@ -463,6 +469,12 @@ impl Studio {
     }
 
     pub(crate) fn settings_connect(&mut self, ui: &mut egui::Ui) {
+        self.settings_account_connect(ui);
+        ui.add_space(space::S);
+        self.settings_local(ui);
+    }
+
+    fn settings_account_connect(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         if self.account.signed_in().is_none() {
             self.wlan.connect = Default::default();

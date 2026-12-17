@@ -3,7 +3,7 @@ use super::*;
 use crate::{account, dialog, theme};
 use egui::{Sense, Ui, pos2};
 
-const W: f32 = 404.;
+pub(in crate::wlan) const W: f32 = 404.;
 const LANDING_PAGE: &str = "https://zigzag.diy/connect-usb/";
 
 fn show_landing_page() {
@@ -471,7 +471,7 @@ fn good(p: theme::Pal) -> Color32 {
         Color32::from_rgb(14, 132, 86)
     }
 }
-fn setup_help_link(ui: &mut Ui, name: &str) -> bool {
+pub(in crate::wlan) fn setup_help_link(ui: &mut Ui, name: &str) -> bool {
     let p = pal_ui(ui);
     ui.add(egui::Label::new(RichText::new(name).size(12.5).color(p.accent)).sense(Sense::click()))
         .on_hover_cursor(egui::CursorIcon::PointingHand)
@@ -499,6 +499,13 @@ fn setup_steps(ui: &mut Ui, page: Stage, sign_in: bool) {
         Stage::Pair => 1 + usize::from(sign_in),
         _ => return,
     };
+    progress_steps(ui, titles, current, sign_in);
+}
+
+/// The numbered steps along the top of a setup window. `three` is for a
+/// flow of three, which packs them closer.
+pub(in crate::wlan) fn progress_steps(ui: &mut Ui, titles: &[&str], current: usize, three: bool) {
+    let sign_in = three;
     let line_width = if sign_in { 20. } else { 46. };
     let p = pal_ui(ui);
     ui.horizontal(|ui| {
@@ -554,7 +561,7 @@ fn setup_steps(ui: &mut Ui, page: Stage, sign_in: bool) {
     });
 }
 /// A small outline of the physical stick. The QR symbol carries no data.
-fn stick_screen(ui: &mut Ui, wifi: bool, linked: bool) {
+pub(in crate::wlan) fn stick_screen(ui: &mut Ui, wifi: bool, linked: bool) {
     use egui::{Align2, FontId, Rect, Stroke, StrokeKind, Vec2};
     let (r, resp) = ui.allocate_exact_size(Vec2::new(50., 90.), Sense::hover());
     let paint = ui.painter();
@@ -619,7 +626,7 @@ fn stick_screen(ui: &mut Ui, wifi: bool, linked: bool) {
     }
 }
 
-fn discovery_back(ctx: &egui::Context, bar: egui::Rect) -> bool {
+pub(in crate::wlan) fn discovery_back(ctx: &egui::Context, bar: egui::Rect) -> bool {
     egui::Area::new(egui::Id::unique("discovery-back"))
         .order(egui::Order::Foreground)
         .fixed_pos(bar.left_top() + Vec2::new(5., 2.))
@@ -644,7 +651,7 @@ fn discovery_back(ctx: &egui::Context, bar: egui::Rect) -> bool {
 
 /// Use the same icon tile, line spacing, and send action as discovered destinations.
 
-fn stick_row(
+pub(in crate::wlan) fn stick_row(
     ui: &mut egui::Ui,
     first: impl FnOnce(&mut egui::Ui),
     status: &str,
