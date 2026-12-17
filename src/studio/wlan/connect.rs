@@ -469,12 +469,6 @@ impl Studio {
     }
 
     pub(crate) fn settings_connect(&mut self, ui: &mut egui::Ui) {
-        self.settings_account_connect(ui);
-        ui.add_space(space::S);
-        self.settings_local(ui);
-    }
-
-    fn settings_account_connect(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         if self.account.signed_in().is_none() {
             self.wlan.connect = Default::default();

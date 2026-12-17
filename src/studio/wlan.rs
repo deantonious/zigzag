@@ -1327,7 +1327,7 @@ impl Studio {
 
     pub fn wlan_window(&mut self, ctx: &egui::Context) {
         let machine_settings = self.settings_ui.open
-            && matches!(self.settings_ui.section, crate::settings::Section::Connect | crate::settings::Section::Machines);
+            && matches!(self.settings_ui.section, crate::settings::Section::Connect | crate::settings::Section::Local | crate::settings::Section::Machines);
         if !machine_settings && !self.wlan.open {
             self.wlan.connect.dismiss();
             self.wlan.local.rest();

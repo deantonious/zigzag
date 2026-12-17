@@ -9353,6 +9353,10 @@ msgstr "Zoals systeem"
 msgid "Machines"
 msgstr "Machines"
 
+#: src/studio/settings.rs src/studio/wlan.rs src/studio/wlan/local/setup.rs
+msgid "Local connection"
+msgstr "Lokale verbinding"
+
 #: src/studio/settings.rs
 msgid "General"
 msgstr "Algemeen"
@@ -12955,10 +12959,6 @@ msgstr "Hij blijft zoals hij is. Je kunt hem opnieuw toevoegen met zijn adres."
 #: src/studio/wlan/local/setup.rs
 msgid "Use a local connection"
 msgstr "Lokale verbinding gebruiken"
-
-#: src/studio/wlan.rs src/studio/wlan/local/setup.rs
-msgid "Local connection"
-msgstr "Lokale verbinding"
 
 #: src/studio/wlan/local/setup.rs
 msgid "Plug the stick into your machine. If it isn't on your Wi-Fi yet, join its setup network on your phone and choose your 2.4 GHz network."

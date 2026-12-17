@@ -96,7 +96,7 @@ impl Studio {
             ui.colored_label(pal_ui(ui).error, error);
         }
         if settings {
-            self.open_settings(crate::settings::Section::Connect);
+            self.open_settings(crate::settings::Section::Local);
         }
         if let Some(id) = send {
             self.wlan.local.send_error = self.send_to_local(ctx, id).err();

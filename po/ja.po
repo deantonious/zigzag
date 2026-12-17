@@ -9233,6 +9233,10 @@ msgstr "システムに合わせる"
 msgid "Machines"
 msgstr "ミシン"
 
+#: src/studio/settings.rs src/studio/wlan.rs src/studio/wlan/local/setup.rs
+msgid "Local connection"
+msgstr "ローカル接続"
+
 #: src/studio/settings.rs
 msgid "General"
 msgstr "一般"
@@ -12818,10 +12822,6 @@ msgstr "スティックはそのままです。アドレスで再び追加でき
 #: src/studio/wlan/local/setup.rs
 msgid "Use a local connection"
 msgstr "ローカル接続を使う"
-
-#: src/studio/wlan.rs src/studio/wlan/local/setup.rs
-msgid "Local connection"
-msgstr "ローカル接続"
 
 #: src/studio/wlan/local/setup.rs
 msgid "Plug the stick into your machine. If it isn't on your Wi-Fi yet, join its setup network on your phone and choose your 2.4 GHz network."

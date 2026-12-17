@@ -1,4 +1,4 @@
-//! Settings → ZigZag Connect → Local sticks: add, name, assign, browse
+//! Settings → Local connection: add, name, assign, browse
 //! and forget the sticks reached by address.
 use super::*;
 use crate::{dialog, settings};
@@ -376,9 +376,17 @@ mod tests {
                 machine: None,
             });
         }
-        h.state_mut().open_settings(crate::settings::Section::Connect);
+        h.state_mut().open_settings(crate::settings::Section::Local);
         h.run_steps(5);
         (h, keep)
+    }
+
+    #[test]
+    fn the_connect_section_has_no_local_sticks() {
+        let (mut h, _) = super::super::super::tests::studio("brother-4x4");
+        h.state_mut().open_settings(crate::settings::Section::Connect);
+        h.run_steps(5);
+        assert!(h.query_by_label("Local sticks").is_none());
     }
 
     #[test]
