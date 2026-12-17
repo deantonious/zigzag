@@ -655,6 +655,7 @@ pub(in crate::wlan) fn stick_row(
     ui: &mut egui::Ui,
     first: impl FnOnce(&mut egui::Ui),
     status: &str,
+    badge: Option<(Color32, &str)>,
     width: f32,
     state: Option<&SendState>,
     tip: &str,
@@ -681,6 +682,18 @@ pub(in crate::wlan) fn stick_row(
             ],
             ink,
         );
+        if let Some((fill, note)) = badge {
+            let tile = r.expand((MARK - MARK_ICON) * 0.5);
+            let dot = egui::Rect::from_center_size(
+                tile.right_bottom() - Vec2::splat(3.),
+                Vec2::splat(9.),
+            );
+            ui.painter().circle_filled(dot.center(), 6., ui.visuals().window_fill);
+            ui.painter().circle_filled(dot.center(), 4.5, fill);
+            let resp = ui.interact(dot.expand(2.), ui.id().with("usb-badge"), egui::Sense::hover());
+            resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Label, true, note));
+            resp.on_hover_text(note);
+        }
         two_line_block(
             ui,
             |ui| {
@@ -865,6 +878,7 @@ impl Studio {
                             }
                         },
                         status,
+                        None,
                         width,
                         (!connecting).then_some(&state),
                         if active { "" } else { &d.name },

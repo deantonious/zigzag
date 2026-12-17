@@ -39,6 +39,13 @@ impl Studio {
                 Some(_) => tr("No USB host"),
                 None => "",
             };
+            let badge = match known {
+                _ if active => None,
+                Some(s) if !s.online => Some((pal_ui(ui).secondary, note)),
+                Some(s) if s.usb_host => Some((crate::sew::GOOD, note)),
+                Some(_) => Some((pal_ui(ui).warning, note)),
+                None => None,
+            };
             let state = if active {
                 self.stick_progress(snap)
             } else if known.is_some_and(|s| !s.online)
@@ -62,6 +69,7 @@ impl Studio {
                         ui,
                         |ui| settings |= name_menu(ui, &machine).clicked(),
                         "",
+                        badge,
                         width,
                         Some(&state),
                         if active { "" } else { &d.name },
@@ -70,15 +78,6 @@ impl Studio {
                                 egui::Label::new(RichText::new(&label).size(11.5).color(pal_ui(ui).accent))
                                     .truncate(),
                             );
-                            if !note.is_empty() {
-                                ui.weak("\u{b7}");
-                                ui.add(
-                                    egui::Label::new(
-                                        RichText::new(note).size(11.5).color(pal_ui(ui).secondary),
-                                    )
-                                    .truncate(),
-                                );
-                            }
                         },
                     )
                 })
@@ -160,8 +159,7 @@ mod tests {
         assert!(h.query_by_label("Local stick · Shop").is_none());
     }
 
-    #[test]
-    fn a_sticks_note_stays_clear_of_its_send_button() {
+    fn usb_badge_case(usb_host: bool, label: &str) {
         let (mut h, _) = super::super::super::tests::studio("brother-4x4");
         let s = h.state_mut();
         s.wlan.sim_drives = Some(SimDrives::new());
@@ -169,21 +167,27 @@ mod tests {
         s.wlan.local.asked = true;
         s.wlan.local.sticks.push(LocalStick {
             id: "local-1".into(),
-            name: "Shop".into(),
+            name: "Embroidery Connect".into(),
             host: "127.0.0.1:1".into(),
             code: "12345678".into(),
             machine: Some("brother-4x4".into()),
         });
         s.wlan.local.status.insert(
             "local-1".into(),
-            LocalStatus { online: true, usb_host: true, busy: false, board: String::new() },
+            LocalStatus { online: true, usb_host, busy: false, board: String::new() },
         );
         h.run_steps(5);
-        let note = h.get_by_label("USB connected").rect();
+        let dot = h.get_by_label(label).rect();
         let send = h.get_all_by_label("Send Design").last().unwrap().rect();
-        let name = h.get_by_label("Local stick · Shop").rect();
-        assert!(!note.intersects(send), "{note:?} runs under {send:?}");
-        assert!(note.right() < send.left() && note.left() >= name.right(), "{note:?}");
-        assert!(note.width() > 60.0, "note is cut short: {note:?}");
+        let name = h.get_by_label("Local stick · Embroidery Connect").rect();
+        assert!(!dot.intersects(send), "{dot:?} runs under {send:?}");
+        assert!(dot.right() <= name.left() + 1.0, "{dot:?} is not on the icon left of {name:?}");
+        assert!(name.width() > 100.0, "name is cut short: {name:?}");
+    }
+
+    #[test]
+    fn a_sticks_usb_state_shows_as_a_badge_on_its_icon() {
+        usb_badge_case(true, "USB connected");
+        usb_badge_case(false, "No USB host");
     }
 }
