@@ -61,7 +61,7 @@ impl Studio {
                     stick_row(
                         ui,
                         |ui| settings |= name_menu(ui, &machine).clicked(),
-                        note,
+                        "",
                         width,
                         Some(&state),
                         if active { "" } else { &d.name },
@@ -70,6 +70,15 @@ impl Studio {
                                 egui::Label::new(RichText::new(&label).size(11.5).color(pal_ui(ui).accent))
                                     .truncate(),
                             );
+                            if !note.is_empty() {
+                                ui.weak("\u{b7}");
+                                ui.add(
+                                    egui::Label::new(
+                                        RichText::new(note).size(11.5).color(pal_ui(ui).secondary),
+                                    )
+                                    .truncate(),
+                                );
+                            }
                         },
                     )
                 })
@@ -149,5 +158,32 @@ mod tests {
         });
         h.run_steps(5);
         assert!(h.query_by_label("Local stick · Shop").is_none());
+    }
+
+    #[test]
+    fn a_sticks_note_stays_clear_of_its_send_button() {
+        let (mut h, _) = super::super::super::tests::studio("brother-4x4");
+        let s = h.state_mut();
+        s.wlan.sim_drives = Some(SimDrives::new());
+        s.wlan.open = true;
+        s.wlan.local.asked = true;
+        s.wlan.local.sticks.push(LocalStick {
+            id: "local-1".into(),
+            name: "Shop".into(),
+            host: "127.0.0.1:1".into(),
+            code: "12345678".into(),
+            machine: Some("brother-4x4".into()),
+        });
+        s.wlan.local.status.insert(
+            "local-1".into(),
+            LocalStatus { online: true, usb_host: true, busy: false, board: String::new() },
+        );
+        h.run_steps(5);
+        let note = h.get_by_label("USB connected").rect();
+        let send = h.get_all_by_label("Send Design").last().unwrap().rect();
+        let name = h.get_by_label("Local stick · Shop").rect();
+        assert!(!note.intersects(send), "{note:?} runs under {send:?}");
+        assert!(note.right() < send.left() && note.left() >= name.right(), "{note:?}");
+        assert!(note.width() > 60.0, "note is cut short: {note:?}");
     }
 }

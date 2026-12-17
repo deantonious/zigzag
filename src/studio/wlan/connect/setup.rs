@@ -687,7 +687,11 @@ pub(in crate::wlan) fn stick_row(
                 ui.set_max_width(ui.available_width() - (width - SEND_W));
                 first(ui);
                 if !status.is_empty() {
-                    ui.label(RichText::new(status).size(11.5).color(color));
+                    let room = (ui.available_width() - SEND_W - ROW_GAP).max(0.0);
+                    ui.scope(|ui| {
+                        ui.set_max_width(room);
+                        ui.add(egui::Label::new(RichText::new(status).size(11.5).color(color)).truncate());
+                    });
                 }
             },
             |ui| {
