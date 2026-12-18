@@ -58,7 +58,7 @@ impl Studio {
         let busy = local.refreshing();
         let listing = local.listing();
         let mut refresh = false;
-        settings::group(ui, tr("Local sticks"), false);
+        settings::group(ui, tr("Local sticks"), true);
         ui.label(tr("Sticks on your network, reached by address. No account needed."));
         ui.horizontal(|ui| {
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
