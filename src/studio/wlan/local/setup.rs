@@ -35,7 +35,7 @@ impl LocalPanel {
     }
 }
 
-fn link(ui: &mut Ui, text: &str) -> bool {
+fn text_link(ui: &mut Ui, text: &str) -> bool {
     let r = ui
         .add(egui::Label::new(RichText::new(text).size(11.5).color(pal_ui(ui).accent)).sense(Sense::click()))
         .on_hover_cursor(egui::CursorIcon::PointingHand);
@@ -45,7 +45,7 @@ fn link(ui: &mut Ui, text: &str) -> bool {
 
 impl Studio {
     pub(in crate::wlan) fn use_local_link(&self, ui: &mut Ui) -> bool {
-        self.offers_connect() && !self.has_connect_stick() && link(ui, tr("Use a local connection"))
+        self.offers_connect() && !self.has_connect_stick() && text_link(ui, tr("Use a local connection"))
     }
 
     pub(in crate::wlan) fn start_local_setup(&mut self) {
@@ -230,7 +230,7 @@ impl Studio {
         let mut again = false;
         if failed.is_some() {
             again = ui.button(tr("Try again")).clicked();
-        } else if !local.setup.code_open && link(ui, tr("Enter the access code instead")) {
+        } else if !local.setup.code_open && text_link(ui, tr("Enter the access code instead")) {
             local.setup.code_open = true;
         }
         let mut code_given = None;
