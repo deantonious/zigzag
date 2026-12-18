@@ -746,7 +746,7 @@ impl Section {
         match self {
             Section::Machines => tr("Machines"),
             Section::Connect => "ZigZag Connect",
-            Section::Local => tr("Local connection"),
+            Section::Local => tr("Local Connection"),
             Section::General => tr("General"),
             Section::Checks => tr("Checks"),
             Section::Agent => tr("Agent"),

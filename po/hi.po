@@ -9353,8 +9353,8 @@ msgstr "सिस्टम के अनुसार"
 msgid "Machines"
 msgstr "मशीनें"
 
-#: src/studio/settings.rs src/studio/wlan.rs src/studio/wlan/local/setup.rs
-msgid "Local connection"
+#: src/studio/settings.rs
+msgid "Local Connection"
 msgstr "लोकल कनेक्शन"
 
 #: src/studio/settings.rs
@@ -12959,6 +12959,10 @@ msgstr "यह जैसी है वैसी ही रहेगी। आप
 #: src/studio/wlan/local/setup.rs
 msgid "Use a local connection"
 msgstr "लोकल कनेक्शन इस्तेमाल करें"
+
+#: src/studio/wlan.rs src/studio/wlan/local/setup.rs
+msgid "Local connection"
+msgstr "लोकल कनेक्शन"
 
 #: src/studio/wlan/local/setup.rs
 msgid "Plug the stick into your machine. If it isn't on your Wi-Fi yet, join its setup network on your phone and choose your 2.4 GHz network."

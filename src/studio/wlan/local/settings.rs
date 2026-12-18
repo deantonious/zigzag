@@ -1,4 +1,4 @@
-//! Settings → Local connection: add, name, assign, browse
+//! Settings → Local Connection: add, name, assign, browse
 //! and forget the sticks reached by address.
 use super::*;
 use crate::{dialog, settings};

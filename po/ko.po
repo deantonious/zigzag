@@ -9233,8 +9233,8 @@ msgstr "시스템 설정에 맞춤"
 msgid "Machines"
 msgstr "자수기"
 
-#: src/studio/settings.rs src/studio/wlan.rs src/studio/wlan/local/setup.rs
-msgid "Local connection"
+#: src/studio/settings.rs
+msgid "Local Connection"
 msgstr "로컬 연결"
 
 #: src/studio/settings.rs
@@ -12822,6 +12822,10 @@ msgstr "스틱은 그대로 유지됩니다. 주소로 다시 추가할 수 있�
 #: src/studio/wlan/local/setup.rs
 msgid "Use a local connection"
 msgstr "로컬 연결 사용"
+
+#: src/studio/wlan.rs src/studio/wlan/local/setup.rs
+msgid "Local connection"
+msgstr "로컬 연결"
 
 #: src/studio/wlan/local/setup.rs
 msgid "Plug the stick into your machine. If it isn't on your Wi-Fi yet, join its setup network on your phone and choose your 2.4 GHz network."

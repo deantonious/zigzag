@@ -9233,8 +9233,8 @@ msgstr "跟随系统"
 msgid "Machines"
 msgstr "机器"
 
-#: src/studio/settings.rs src/studio/wlan.rs src/studio/wlan/local/setup.rs
-msgid "Local connection"
+#: src/studio/settings.rs
+msgid "Local Connection"
 msgstr "本地连接"
 
 #: src/studio/settings.rs
@@ -12822,6 +12822,10 @@ msgstr "U 盘保持原样。您可以通过地址再次添加。"
 #: src/studio/wlan/local/setup.rs
 msgid "Use a local connection"
 msgstr "使用本地连接"
+
+#: src/studio/wlan.rs src/studio/wlan/local/setup.rs
+msgid "Local connection"
+msgstr "本地连接"
 
 #: src/studio/wlan/local/setup.rs
 msgid "Plug the stick into your machine. If it isn't on your Wi-Fi yet, join its setup network on your phone and choose your 2.4 GHz network."

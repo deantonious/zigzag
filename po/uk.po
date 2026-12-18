@@ -9869,8 +9869,8 @@ msgstr "Як у системі"
 msgid "Machines"
 msgstr "Машини"
 
-#: src/studio/settings.rs src/studio/wlan.rs src/studio/wlan/local/setup.rs
-msgid "Local connection"
+#: src/studio/settings.rs
+msgid "Local Connection"
 msgstr "Локальне підключення"
 
 #: src/studio/settings.rs
@@ -13636,6 +13636,10 @@ msgstr "Він залишиться як є. Ви можете додати йо
 #: src/studio/wlan/local/setup.rs
 msgid "Use a local connection"
 msgstr "Використати локальне підключення"
+
+#: src/studio/wlan.rs src/studio/wlan/local/setup.rs
+msgid "Local connection"
+msgstr "Локальне підключення"
 
 #: src/studio/wlan/local/setup.rs
 msgid "Plug the stick into your machine. If it isn't on your Wi-Fi yet, join its setup network on your phone and choose your 2.4 GHz network."

@@ -10,7 +10,7 @@ The open-source [Embroidery Connect](https://github.com/deantonious/embroidery-c
 2. In **Send to Machine**, choose **Use a local connection**, then follow **Wi-Fi → Address → Pair**.
 3. Enter the stick's address (find it in your router's list of devices), then press the stick's button once. Studio asks the stick for its status every 2 seconds, for up to 2 minutes, until a code appears. It then checks the code with a file listing and remembers the stick.
 
-You can also type the access code instead of pressing the button. Added sticks are listed in **Settings → Local connection**, with their USB state, their files, and a way to remove them.
+You can also type the access code instead of pressing the button. Added sticks are listed in **Settings → Local Connection**, with their USB state, their files, and a way to remove them.
 
 ## Protocol
 

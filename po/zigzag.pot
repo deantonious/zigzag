@@ -9350,8 +9350,8 @@ msgstr ""
 msgid "Machines"
 msgstr ""
 
-#: src/studio/settings.rs src/studio/wlan.rs src/studio/wlan/local/setup.rs
-msgid "Local connection"
+#: src/studio/settings.rs
+msgid "Local Connection"
 msgstr ""
 
 #: src/studio/settings.rs
@@ -12955,6 +12955,10 @@ msgstr ""
 
 #: src/studio/wlan/local/setup.rs
 msgid "Use a local connection"
+msgstr ""
+
+#: src/studio/wlan.rs src/studio/wlan/local/setup.rs
+msgid "Local connection"
 msgstr ""
 
 #: src/studio/wlan/local/setup.rs

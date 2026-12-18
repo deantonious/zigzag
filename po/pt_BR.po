@@ -9353,8 +9353,8 @@ msgstr "Igual ao sistema"
 msgid "Machines"
 msgstr "Máquinas"
 
-#: src/studio/settings.rs src/studio/wlan.rs src/studio/wlan/local/setup.rs
-msgid "Local connection"
+#: src/studio/settings.rs
+msgid "Local Connection"
 msgstr "Conexão local"
 
 #: src/studio/settings.rs
@@ -12959,6 +12959,10 @@ msgstr "Ele continua como está. Você pode adicioná-lo de novo pelo endereço.
 #: src/studio/wlan/local/setup.rs
 msgid "Use a local connection"
 msgstr "Usar uma conexão local"
+
+#: src/studio/wlan.rs src/studio/wlan/local/setup.rs
+msgid "Local connection"
+msgstr "Conexão local"
 
 #: src/studio/wlan/local/setup.rs
 msgid "Plug the stick into your machine. If it isn't on your Wi-Fi yet, join its setup network on your phone and choose your 2.4 GHz network."

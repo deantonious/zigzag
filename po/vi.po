@@ -9233,8 +9233,8 @@ msgstr "Theo hệ thống"
 msgid "Machines"
 msgstr "Máy"
 
-#: src/studio/settings.rs src/studio/wlan.rs src/studio/wlan/local/setup.rs
-msgid "Local connection"
+#: src/studio/settings.rs
+msgid "Local Connection"
 msgstr "Kết nối cục bộ"
 
 #: src/studio/settings.rs
@@ -12822,6 +12822,10 @@ msgstr "USB vẫn giữ nguyên. Bạn có thể thêm lại bằng địa chỉ
 #: src/studio/wlan/local/setup.rs
 msgid "Use a local connection"
 msgstr "Dùng kết nối cục bộ"
+
+#: src/studio/wlan.rs src/studio/wlan/local/setup.rs
+msgid "Local connection"
+msgstr "Kết nối cục bộ"
 
 #: src/studio/wlan/local/setup.rs
 msgid "Plug the stick into your machine. If it isn't on your Wi-Fi yet, join its setup network on your phone and choose your 2.4 GHz network."
