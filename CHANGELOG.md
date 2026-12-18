@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **File › Open Recent › Show More…** shows the designs you opened
+  lately as pictures, in a new **Recent** tab of the designs window. It
+  keeps your last 30; the menu still lists 10.
+
 ## 0.1.26 — 2026-12-17
 
 - On Windows, installations made with the 0.1.26 installer can download
