@@ -4915,6 +4915,10 @@ msgstr "Değiştirilme"
 msgid "Send to Device…"
 msgstr "Cihaza gönder…"
 
+#: src/studio/browse.rs src/studio/settings.rs
+msgid "Clear History"
+msgstr "Geçmişi Temizle"
+
 #: src/studio/browse.rs
 msgid "Remove from Recent"
 msgstr "Son Kullanılanlardan Kaldır"
@@ -9842,10 +9846,6 @@ msgstr "Geçmiş"
 #: src/studio/settings.rs
 msgid "Keep chats on this computer"
 msgstr "Sohbetleri bu bilgisayarda sakla"
-
-#: src/studio/settings.rs
-msgid "Clear History"
-msgstr "Geçmişi Temizle"
 
 #: src/studio/settings.rs
 msgid "Forget every kept chat"

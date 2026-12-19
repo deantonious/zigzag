@@ -1395,7 +1395,7 @@ impl Studio {
             ui.add_space(crate::theme::space::S);
             let count = self.library.selection.files.len();
             if count > 0 {
-                if let Some(action) = self.browse_actions(ui, count, tr!("{n} selected", n = count)) {
+                if let Some(action) = self.browse_actions(ui, count, tr!("{n} selected", n = count), false) {
                     browse = Some(action);
                 }
                 return;

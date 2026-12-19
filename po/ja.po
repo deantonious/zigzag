@@ -4852,6 +4852,10 @@ msgstr "変更日"
 msgid "Send to Device…"
 msgstr "デバイスに送信…"
 
+#: src/studio/browse.rs src/studio/settings.rs
+msgid "Clear History"
+msgstr "履歴を消去"
+
 #: src/studio/browse.rs
 msgid "Remove from Recent"
 msgstr "最近から削除"
@@ -9721,10 +9725,6 @@ msgstr "履歴"
 #: src/studio/settings.rs
 msgid "Keep chats on this computer"
 msgstr "チャットをこのコンピュータに保存"
-
-#: src/studio/settings.rs
-msgid "Clear History"
-msgstr "履歴を消去"
 
 #: src/studio/settings.rs
 msgid "Forget every kept chat"

@@ -4852,6 +4852,10 @@ msgstr "修改时间"
 msgid "Send to Device…"
 msgstr "发送到设备…"
 
+#: src/studio/browse.rs src/studio/settings.rs
+msgid "Clear History"
+msgstr "清除历史"
+
 #: src/studio/browse.rs
 msgid "Remove from Recent"
 msgstr "从最近使用中移除"
@@ -9721,10 +9725,6 @@ msgstr "历史"
 #: src/studio/settings.rs
 msgid "Keep chats on this computer"
 msgstr "在这台电脑上保留对话"
-
-#: src/studio/settings.rs
-msgid "Clear History"
-msgstr "清除历史"
 
 #: src/studio/settings.rs
 msgid "Forget every kept chat"

@@ -1378,10 +1378,14 @@ impl Studio {
                 } else {
                     // Moved or deleted since: not offered again.
                     self.recent.forget(&path);
+                    self.recent_changed();
                     self.ws.status = tr!("{file} isn't there any more.", file = path.display());
                 }
             }
-            Action::ClearRecent => self.recent.clear(),
+            Action::ClearRecent => {
+                self.recent.clear();
+                self.recent_changed();
+            }
             Action::ShowRecent => self.open_recent_gallery(),
             Action::Place => {
                 let mut exts = vec!["svg"];

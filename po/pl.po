@@ -4978,6 +4978,10 @@ msgstr "Zmieniono"
 msgid "Send to Device…"
 msgstr "Wyślij do urządzenia…"
 
+#: src/studio/browse.rs src/studio/settings.rs
+msgid "Clear History"
+msgstr "Wyczyść historię"
+
 #: src/studio/browse.rs
 msgid "Remove from Recent"
 msgstr "Usuń z ostatnich"
@@ -9963,10 +9967,6 @@ msgstr "Historia"
 #: src/studio/settings.rs
 msgid "Keep chats on this computer"
 msgstr "Zachowuj czaty na tym komputerze"
-
-#: src/studio/settings.rs
-msgid "Clear History"
-msgstr "Wyczyść historię"
 
 #: src/studio/settings.rs
 msgid "Forget every kept chat"

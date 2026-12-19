@@ -4915,6 +4915,10 @@ msgstr "बदलने की तारीख"
 msgid "Send to Device…"
 msgstr "डिवाइस पर भेजें…"
 
+#: src/studio/browse.rs src/studio/settings.rs
+msgid "Clear History"
+msgstr "हिस्ट्री हटाएँ"
+
 #: src/studio/browse.rs
 msgid "Remove from Recent"
 msgstr "हाल के से हटाएँ"
@@ -9842,10 +9846,6 @@ msgstr "हिस्ट्री"
 #: src/studio/settings.rs
 msgid "Keep chats on this computer"
 msgstr "चैट इस कंप्यूटर पर रखें"
-
-#: src/studio/settings.rs
-msgid "Clear History"
-msgstr "हिस्ट्री हटाएँ"
 
 #: src/studio/settings.rs
 msgid "Forget every kept chat"

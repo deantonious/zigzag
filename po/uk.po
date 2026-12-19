@@ -5173,6 +5173,10 @@ msgstr "Змінено"
 msgid "Send to Device…"
 msgstr "Надіслати на пристрій…"
 
+#: src/studio/browse.rs src/studio/settings.rs
+msgid "Clear History"
+msgstr "Очистити історію"
+
 #: src/studio/browse.rs
 msgid "Remove from Recent"
 msgstr "Прибрати з нещодавніх"
@@ -10373,10 +10377,6 @@ msgstr "Історія"
 #: src/studio/settings.rs
 msgid "Keep chats on this computer"
 msgstr "Зберігати чати на цьому комп’ютері"
-
-#: src/studio/settings.rs
-msgid "Clear History"
-msgstr "Очистити історію"
 
 #: src/studio/settings.rs
 msgid "Forget every kept chat"

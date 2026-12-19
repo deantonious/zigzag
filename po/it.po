@@ -4915,6 +4915,10 @@ msgstr "Modificato"
 msgid "Send to Device…"
 msgstr "Invia al dispositivo…"
 
+#: src/studio/browse.rs src/studio/settings.rs
+msgid "Clear History"
+msgstr "Cancella cronologia"
+
 #: src/studio/browse.rs
 msgid "Remove from Recent"
 msgstr "Rimuovi dai recenti"
@@ -9842,10 +9846,6 @@ msgstr "Cronologia"
 #: src/studio/settings.rs
 msgid "Keep chats on this computer"
 msgstr "Conserva le chat su questo computer"
-
-#: src/studio/settings.rs
-msgid "Clear History"
-msgstr "Cancella cronologia"
 
 #: src/studio/settings.rs
 msgid "Forget every kept chat"

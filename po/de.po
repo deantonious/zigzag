@@ -4913,6 +4913,10 @@ msgstr "Geändert"
 msgid "Send to Device…"
 msgstr "An Gerät senden …"
 
+#: src/studio/browse.rs src/studio/settings.rs
+msgid "Clear History"
+msgstr "Verlauf löschen"
+
 #: src/studio/browse.rs
 msgid "Remove from Recent"
 msgstr "Aus „Zuletzt geöffnet“ entfernen"
@@ -9840,10 +9844,6 @@ msgstr "Verlauf"
 #: src/studio/settings.rs
 msgid "Keep chats on this computer"
 msgstr "Chats auf diesem Computer behalten"
-
-#: src/studio/settings.rs
-msgid "Clear History"
-msgstr "Verlauf löschen"
 
 #: src/studio/settings.rs
 msgid "Forget every kept chat"

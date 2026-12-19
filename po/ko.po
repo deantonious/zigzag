@@ -4852,6 +4852,10 @@ msgstr "수정일"
 msgid "Send to Device…"
 msgstr "기기로 보내기…"
 
+#: src/studio/browse.rs src/studio/settings.rs
+msgid "Clear History"
+msgstr "기록 지우기"
+
 #: src/studio/browse.rs
 msgid "Remove from Recent"
 msgstr "최근 항목에서 제거"
@@ -9721,10 +9725,6 @@ msgstr "기록"
 #: src/studio/settings.rs
 msgid "Keep chats on this computer"
 msgstr "이 컴퓨터에 채팅 보관"
-
-#: src/studio/settings.rs
-msgid "Clear History"
-msgstr "기록 지우기"
 
 #: src/studio/settings.rs
 msgid "Forget every kept chat"

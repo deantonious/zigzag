@@ -4852,6 +4852,10 @@ msgstr "Ngày sửa"
 msgid "Send to Device…"
 msgstr "Gửi đến thiết bị…"
 
+#: src/studio/browse.rs src/studio/settings.rs
+msgid "Clear History"
+msgstr "Xóa lịch sử"
+
 #: src/studio/browse.rs
 msgid "Remove from Recent"
 msgstr "Xóa khỏi danh sách gần đây"
@@ -9721,10 +9725,6 @@ msgstr "Lịch sử"
 #: src/studio/settings.rs
 msgid "Keep chats on this computer"
 msgstr "Lưu trò chuyện trên máy tính này"
-
-#: src/studio/settings.rs
-msgid "Clear History"
-msgstr "Xóa lịch sử"
 
 #: src/studio/settings.rs
 msgid "Forget every kept chat"
